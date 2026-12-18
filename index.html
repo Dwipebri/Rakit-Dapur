@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakit Dapur — Peralatan Masak &amp; Estetika Dapur Modern</title>
+  <meta name="description"
+    content="Rakit Dapur menghadirkan koleksi panci, wajan, peralatan kayu estetik, dan aksesori dapur berkualitas tinggi untuk dapur rumah tangga modern di Indonesia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script src="data/products.js?v=10" defer></script>
+  <script src="app.js?v=10" defer></script>
+</head>
+
+<body>
+  <!-- HALAMAN DEPAN: SPLASH SCREEN LOGO 3D (10 DETIK) -->
+  <section id="splashScreen" class="splash-screen" aria-label="Halaman Pembuka Rakit Dapur">
+    <div class="splash-backdrop-glow" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="logo-3d-stage" id="logo3dStage">
+        <div class="logo-3d-card" id="logo3dCard">
+          <div class="logo-3d-depth depth-3" aria-hidden="true"></div>
+          <div class="logo-3d-depth depth-2" aria-hidden="true"></div>
+          <div class="logo-3d-depth depth-1" aria-hidden="true"></div>
+          <div class="logo-3d-face">
+            <img src="assets/rakitdapur-logo.jpg" alt="Logo RakitDapur" class="logo-3d-img" />
+            <div class="logo-3d-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="logo-3d-floor-shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="splash-copy">
+        <span class="eyebrow">Studio Peralatan Masak &amp; Estetika Dapur</span>
+        <h1>Selamat Datang di RakitDapur</h1>
+        <p>Gerakkan kursor pada logo untuk melihat efek 3D interaktif.</p>
+      </div>
+
+      <div class="splash-timer-box">
+        <div class="splash-timer-text">
+          <span>Lanjut ke halaman login dalam</span>
+          <strong><span id="splashCountdown">10</span> detik</strong>
+        </div>
+        <div class="splash-progress-track">
+          <div class="splash-progress-fill" id="splashProgressFill"></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="skipSplashBtn">
+          Lanjut ke Login Sekarang &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN LOGIN & DAFTAR AKUN -->
+  <section id="loginScreen" class="login-screen hidden" aria-label="Halaman Login Rakit Dapur">
+    <div class="login-container">
+      <div class="login-showcase">
+        <div class="login-brand-pill">
+          <img src="assets/rakitdapur-icon.jpg" alt="Logo RakitDapur" />
+          <span>RakitDapur Studio</span>
+        </div>
+        <h2>Masuk &amp; Mulai Rakit Dapur Impianmu</h2>
+        <p>
+          Akses katalog 15+ peralatan masak pilihan, klaim voucher diskon 10%, simpan daftar produk favorit, dan pantau
+          status pengirimanmu dengan mudah.
+        </p>
+        <div class="login-showcase-frame">
+          <img src="assets/login-showcase.jpg" alt="Koleksi peralatan masak dan aksesori estetik RakitDapur" />
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="replaySplashBtn">
+          &#8635; Putar Ulang Tampilan Logo 3D
+        </button>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-logo">
+          <img src="assets/rakitdapur-logo.jpg" alt="RakitDapur" />
+        </div>
+
+        <div class="auth-tabs" id="authTabsContainer" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">
+            Masuk Pembeli
+          </button>
+          <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">
+            Daftar Akun
+          </button>
+          <button type="button" class="auth-tab hidden" id="authorLoginTab" data-auth-tab="author" role="tab"
+            aria-selected="false">
+            Login Author
+          </button>
+        </div>
+
+        <!-- Form Masuk -->
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label for="loginIdentity">Email atau Nomor WhatsApp</label>
+            <input id="loginIdentity" type="text" placeholder="nadia@rakitdapur.id" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Kata Sandi</label>
+            <div class="password-wrap">
+              <input id="loginPassword" type="password" placeholder="Masukkan kata sandi"
+                autocomplete="current-password" required />
+              <button type="button" class="toggle-pass-btn" data-toggle-pass="loginPassword">Lihat</button>
+            </div>
+          </div>
+
+          <div class="auth-options-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMeCheck" checked />
+              <span>Ingat sesi saya</span>
+            </label>
+            <button type="button" class="text-btn" id="fillDemoAccountBtn">Gunakan Akun Demo</button>
+          </div>
+
+          <p class="auth-error hidden" id="loginErrorMsg"></p>
+
+          <button type="submit" class="btn btn-primary btn-full">Masuk ke Toko</button>
+        </form>
+
+        <!-- Form Daftar -->
+        <form id="registerForm" class="auth-form hidden">
+          <div class="field">
+            <label for="regName">Nama Lengkap</label>
+            <input id="regName" type="text" placeholder="Contoh: Nadia Pratama" required />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="regEmail">Email</label>
+              <input id="regEmail" type="email" placeholder="nama@email.com" required />
+            </div>
+            <div class="field">
+              <label for="regPhone">No. WhatsApp</label>
+              <input id="regPhone" type="tel" placeholder="0812xxxxxxxx" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="regPassword">Buat Kata Sandi</label>
+            <div class="password-wrap">
+              <input id="regPassword" type="password" placeholder="Minimal 6 karakter" minlength="6" required />
+              <button type="button" class="toggle-pass-btn" data-toggle-pass="regPassword">Lihat</button>
+            </div>
+          </div>
+
+          <p class="auth-error hidden" id="registerErrorMsg"></p>
+
+          <button type="submit" class="btn btn-primary btn-full">Daftar &amp; Masuk Sekarang</button>
+        </form>
+
+        <!-- Form Login Khusus Author / Pemilik -->
+        <form id="authorLoginForm" class="auth-form hidden">
+          <div class="author-login-note">
+            <strong>Mode Author / Pemilik Toko</strong> — Khusus pengelola RakitDapur untuk mengakses Panel Author,
+            mengelola stok produk, dan memproses pengiriman pesanan.
+          </div>
+          <div class="field">
+            <label for="authorIdentity">Email atau Username Author</label>
+            <input id="authorIdentity" type="text" placeholder="author@rakitdapur.id" autocomplete="username"
+              required />
+          </div>
+          <div class="field">
+            <label for="authorPin">PIN / Kata Sandi Author</label>
+            <div class="password-wrap">
+              <input id="authorPin" type="password" placeholder="Masukkan PIN Author" autocomplete="current-password"
+                required />
+              <button type="button" class="toggle-pass-btn" data-toggle-pass="authorPin">Lihat</button>
+            </div>
+          </div>
+
+          <p class="auth-error hidden" id="authorErrorMsg"></p>
+
+          <button type="submit" class="btn btn-primary btn-full">Masuk sebagai Author</button>
+        </form>
+
+        <div class="login-divider"><span>atau</span></div>
+        <button type="button" class="btn btn-outline btn-full" id="guestEnterBtn">
+          Masuk sebagai Tamu (Lihat Katalog)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOREFRONT APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="container announcement-inner">
+        <p>
+          <strong>Gratis Ongkir</strong> min. belanja Rp250.000 &bull; Gunakan kode
+          <button type="button" class="promo-pill" data-copy-code="RAKITBARU" title="Klik untuk salin kode">
+            RAKITBARU
+          </button>
+          untuk diskon 10%
+        </p>
+        <div class="announcement-meta">
+          <span>Garansi Tukar Baru 7 Hari</span>
+          <span>&bull;</span>
+          <span>Bisa COD &amp; QRIS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="site-header" id="top">
+      <div class="container header-top">
+        <a href="#beranda" class="brand" data-route="beranda" aria-label="Beranda Rakit Dapur">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/rakitdapur-icon.jpg" alt="Logo RakitDapur" class="brand-logo-img" />
+          </span>
+          <span class="brand-text">
+            <strong>RakitDapur</strong>
+            <small>Studio Peralatan Masak</small>
+          </span>
+        </a>
+
+        <label class="search-box" aria-label="Cari produk dapur">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20L16.65 16.65"></path>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Cari wok, ketel, kayu jati..." autocomplete="off" />
+          <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Hapus pencarian">
+            &times;
+          </button>
+        </label>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="wishlistFilterBtn" title="Produk Disukai"
+            aria-label="Lihat produk disukai">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 20.5S4 15.2 4 9.5A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20 9.5c0 5.7-8 11-8 11Z" />
+            </svg>
+            <span class="badge-count hidden" id="wishlistCountBadge">0</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="ordersBtn" title="Pesanan Saya" aria-label="Riwayat pesanan">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 12h6M9 16h4" />
+            </svg>
+            <span class="badge-count hidden" id="ordersCountBadge">0</span>
+          </button>
+
+          <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Buka keranjang belanja">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.7H8.8a2 2 0 0 1-2-1.6L4.5 4H2" />
+              <circle cx="9.5" cy="21" r="1.2" fill="currentColor" />
+              <circle cx="17.5" cy="21" r="1.2" fill="currentColor" />
+            </svg>
+            <span class="cart-trigger-label">Keranjang</span>
+            <span class="cart-pill" id="cartCountBadge">0</span>
+          </button>
+
+          <div class="user-account-wrap" id="userAccountWrap">
+            <button type="button" class="author-panel-btn hidden" id="authorPanelBtn" title="Buka Dashboard Author">
+              Panel Author
+            </button>
+            <span class="role-badge hidden" id="userRoleBadge">Pembeli</span>
+            <span class="user-greeting" id="userGreetingLabel">Tamu</span>
+            <button type="button" class="logout-btn" id="logoutBtn" title="Keluar ke halaman login">
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-nav-bar">
+        <div class="container">
+          <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+            <a href="#beranda" data-route="beranda" class="active">Beranda</a>
+            <a href="#katalog" data-route="katalog">Katalog</a>
+            <a href="#paket-hemat" data-route="paket-hemat">Paket Hemat</a>
+            <a href="#kategori" data-route="kategori">Kategori</a>
+            <a href="#tentang-kami" data-route="tentang-kami">Tentang Kami</a>
+            <a href="#ulasan" data-route="ulasan">Ulasan</a>
+            <a href="#faq" data-route="faq">FAQ</a>
+            <a href="#kontak" data-route="kontak">Kontak</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE 1: BERANDA -->
+      <div class="page-view active" data-page="beranda">
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">Kurasi Peralatan Dapur Lokal &amp; Estetik</span>
+              <h1>Rakit Dapur Impianmu, Dari Nol Sampai Matang.</h1>
+              <p class="hero-lead">
+                Mulai dari wajan antilengket favorit keluarga, perkakas kayu jati hangat, hingga spare-part pelindung
+                panci agar alat masakmu awet bertahun-tahun.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#katalog" data-route="katalog" class="btn btn-primary">Jelajahi Katalog</a>
+                <a href="#paket-hemat" data-route="paket-hemat" class="btn btn-outline">Rakit Paket Hemat 15%</a>
+              </div>
+              <dl class="hero-metrics">
+                <div>
+                  <dt>4.9 / 5.0</dt>
+                  <dd>Rating dari 3.600+ ulasan</dd>
+                </div>
+                <div>
+                  <dt>11.000+</dt>
+                  <dd>Paket dapur terkirim</dd>
+                </div>
+                <div>
+                  <dt>100% Aman</dt>
+                  <dd>Garansi tukar jika penyok</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-frame">
+                <img src="0ae675553eb06c346e14f642e90800a1.jpg"
+                  alt="Koleksi flatlay peralatan masak Rakit Dapur dengan wajan hitam, panci stainless, talenan kayu, dan alat makan keramik"
+                  class="hero-img" />
+                <div class="hero-floating-card">
+                  <span class="floating-tag">Rekomendasi Minggu Ini</span>
+                  <strong>Ketel Siul Stainless Gagang Kayu</strong>
+                  <div class="floating-bottom">
+                    <span class="floating-price">Rp229.000</span>
+                    <button type="button" class="btn-mini" data-quick-view="ketel-stainless-kayu">Lihat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Value Proposition Strip on Beranda -->
+        <section class="section values-section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">Kenapa Rakit Dapur</span>
+                <h2>Dirancang untuk Dapur Rumah Tangga Indonesia</h2>
+              </div>
+              <a href="#kategori" data-route="kategori" class="btn btn-outline btn-sm">Lihat Semua Kategori &rarr;</a>
+            </div>
+            <div class="values-grid">
+              <article class="value-item">
+                <span class="value-num">01</span>
+                <h3>Material Food-Grade</h3>
+                <p>Bebas PFOA, stainless 304, dan kayu jati pilihan yang aman untuk masakan harian maupun MPASI.</p>
+              </article>
+              <article class="value-item">
+                <span class="value-num">02</span>
+                <h3>Packing Ekstra Aman</h3>
+                <p>Setiap paket dilapisi kardus double-wall &amp; bubble wrap tebal dengan garansi ganti baru 7 hari.
+                </p>
+              </article>
+              <article class="value-item">
+                <span class="value-num">03</span>
+                <h3>Spare-Part Selalu Ready</h3>
+                <p>Alas pelindung panci, heat diffuser, dan pelindung gagang tersedia terpisah untuk jangka panjang.</p>
+              </article>
+              <article class="value-item">
+                <span class="value-num">04</span>
+                <h3>Bisa COD &amp; WhatsApp</h3>
+                <p>Checkout instan via QRIS, Virtual Account, COD, atau lanjutkan konsultasi langsung dengan admin.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Menu Shortcuts on Beranda -->
+        <section class="section home-shortcuts">
+          <div class="container">
+            <div class="category-cards">
+              <button type="button" class="category-card" data-category-jump="cookware">
+                <div class="category-thumb">
+                  <img src="Panci%20&amp;%20Wajan%20Favorit%20Pasar%20Lokal/deep%20wook/Deep%20Wok%2030%20cm%201.jpg"
+                    alt="Panci & Wajan Favorit" loading="lazy" />
+                </div>
+                <div class="category-info">
+                  <span class="cat-count">5 Produk Unggulan</span>
+                  <h3>Panci &amp; Wajan Favorit</h3>
+                  <p>Deep Wok 30 cm, Milk Pan 16 cm, Panci Sup 18 cm, Ketel Siul, hingga Wajan Telur.</p>
+                  <span class="cat-link">Buka Katalog &rarr;</span>
+                </div>
+              </button>
+
+              <button type="button" class="category-card" data-category-jump="prep">
+                <div class="category-thumb">
+                  <img
+                    src="Alat%20Persiapan%20&amp;%20Aksesori%20Estetik/Tatakan%20Panci%20Kayu%20Jati%20(Trivet)/74641e02ce46db65024983857656d685.jpg"
+                    alt="Alat Persiapan & Aksesori Estetik" loading="lazy" />
+                </div>
+                <div class="category-info">
+                  <span class="cat-count">5 Produk Alami</span>
+                  <h3>Alat Persiapan &amp; Estetik</h3>
+                  <p>Talenan &amp; tatakan kayu jati, sodet tumis, centong sup, hingga set alat makan travel.</p>
+                  <span class="cat-link">Buka Katalog &rarr;</span>
+                </div>
+              </button>
+
+              <button type="button" class="category-card" data-category-jump="accessories">
+                <div class="category-thumb">
+                  <img
+                    src="Aksesori%20&amp;%20Spare-Part%20Pemicu%20Repeat%20Order/Saringan%20Anti%20Cipratan%20Minyak%20(Splatter%20Screen)/Saringan%20Anti%20Cipratan%20Minyak%201.jpg"
+                    alt="Aksesori & Spare-Part Dapur" loading="lazy" />
+                </div>
+                <div class="category-info">
+                  <span class="cat-count">5 Pelengkap Wajib</span>
+                  <h3>Aksesori &amp; Spare-Part</h3>
+                  <p>Alas pelindung panci, heat diffuser induksi, saringan minyak, jepitan &amp; sarung silikon.</p>
+                  <span class="cat-link">Buka Katalog &rarr;</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 2: KATALOG -->
+      <div class="page-view" data-page="katalog">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>Katalog Produk</span>
+              </nav>
+              <h1>Katalog Peralatan Dapur</h1>
+              <p>Temukan wajan antilengket, perkakas kayu jati, hingga spare-part pelindung panci pilihan.</p>
+            </div>
+            <a href="#paket-hemat" data-route="paket-hemat" class="btn btn-outline">Mau Lebih Hemat? Rakit Paket 15%
+              &rarr;</a>
+          </div>
+        </section>
+
+        <section class="section catalog-section" id="katalog">
+          <div class="container">
+            <div class="catalog-toolbar">
+              <div class="filter-pills" id="categoryFilterBar" role="tablist" aria-label="Filter kategori produk">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="catalog-controls">
+                <span class="result-count" id="resultCount">Menampilkan 11 produk</span>
+                <label class="sort-wrap">
+                  <span>Urutkan:</span>
+                  <select id="sortSelect" aria-label="Urutkan produk">
+                    <option value="popular">Paling Laris</option>
+                    <option value="rating">Rating Tertinggi</option>
+                    <option value="price-asc">Harga Termurah</option>
+                    <option value="price-desc">Harga Tertinggi</option>
+                    <option value="discount">Diskon Terbesar</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="product-grid" id="productGrid" aria-live="polite">
+              <!-- Product cards injected by JS -->
+            </div>
+
+            <div class="empty-state hidden" id="catalogEmptyState">
+              <h3>Produk tidak ditemukan</h3>
+              <p>Coba kata kunci lain atau tampilkan kembali seluruh koleksi Rakit Dapur.</p>
+              <button type="button" class="btn btn-primary" id="resetFiltersBtn">Tampilkan Semua Produk</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 3: PAKET HEMAT -->
+      <div class="page-view" data-page="paket-hemat">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>Paket Hemat</span>
+              </nav>
+              <h1>Rakit Paket Dapur Hemat 15%</h1>
+              <p>Kombinasikan alat masak utama, alat persiapan estetik, dan aksesori pelindung dalam satu bundel hemat.
+              </p>
+            </div>
+            <a href="#katalog" data-route="katalog" class="btn btn-outline">Lihat Satuan di Katalog</a>
+          </div>
+        </section>
+
+        <section class="section bundle-section" id="rakit-paket">
+          <div class="container">
+            <div class="preset-bar">
+              <span class="preset-label">Pilihan Cepat Populer:</span>
+              <button type="button" class="filter-pill" data-bundle-preset="daily">Paket Masak Harian</button>
+              <button type="button" class="filter-pill" data-bundle-preset="kost">Paket Anak Kost</button>
+              <button type="button" class="filter-pill" data-bundle-preset="induction">Paket Kompor Induksi</button>
+            </div>
+
+            <div class="bundle-wrapper">
+              <div class="bundle-header">
+                <div>
+                  <span class="eyebrow">Hemat 15% Otomatis</span>
+                  <h2>Rakit Paket Dapurmu Sendiri</h2>
+                  <p>
+                    Padukan 1 alat masak utama, 1 alat persiapan kayu estetik, dan 1 aksesori pelindung—langsung nikmati
+                    diskon bundel <strong>15%</strong> plus gratis ongkir.
+                  </p>
+                </div>
+                <div class="bundle-badge">
+                  <span>Diskon Bundel</span>
+                  <strong>-15%</strong>
+                </div>
+              </div>
+
+              <div class="bundle-grid">
+                <div class="bundle-steps" id="bundleSelector">
+                  <!-- Populated by JS -->
+                </div>
+
+                <aside class="bundle-summary-card" aria-label="Ringkasan Paket Rakit Dapur">
+                  <h3>Ringkasan Paket Pilihanmu</h3>
+                  <ul class="bundle-picked-list" id="bundlePickedList"></ul>
+                  <div class="bundle-pricing">
+                    <div class="price-row">
+                      <span>Harga Satuan Normal</span>
+                      <span id="bundleNormalPrice" class="strike">Rp0</span>
+                    </div>
+                    <div class="price-row savings">
+                      <span>Hemat Paket (15%)</span>
+                      <span id="bundleSavings">-Rp0</span>
+                    </div>
+                    <div class="price-row total">
+                      <span>Total Paket</span>
+                      <strong id="bundleFinalPrice">Rp0</strong>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-full" id="addBundleToCartBtn">
+                    Tambah 3 Produk ke Keranjang
+                  </button>
+                  <p class="bundle-note">Otomatis memenuhi syarat gratis ongkir apabila total &ge; Rp250.000.</p>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 4: KATEGORI -->
+      <div class="page-view" data-page="kategori">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>Kategori</span>
+              </nav>
+              <h1>Jelajahi Kategori Dapur</h1>
+              <p>Tiga pilar kurasi Rakit Dapur untuk kebutuhan memasak harian, penyajian estetik, dan perawatan jangka
+                panjang.</p>
+            </div>
+            <a href="#katalog" data-route="katalog" class="btn btn-primary">Lihat Semua 15 Produk</a>
+          </div>
+        </section>
+
+        <section class="section category-page-section" id="kategori">
+          <div class="container">
+            <div class="category-showcase-list" id="categoryShowcaseList">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 5: ULASAN -->
+      <div class="page-view" data-page="ulasan">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>Ulasan Pelanggan</span>
+              </nav>
+              <h1>Cerita &amp; Ulasan Pelanggan</h1>
+              <p>Pengalaman nyata pelanggan yang sudah merakit dapur impian bersama koleksi Rakit Dapur.</p>
+            </div>
+            <a href="#katalog" data-route="katalog" class="btn btn-primary">Belanja Sekarang</a>
+          </div>
+        </section>
+
+        <section class="section reviews-page-section" id="ulasan">
+          <div class="container">
+            <div class="reviews-overview-card">
+              <div class="rating-big">
+                <strong>4.9</strong>
+                <span>dari 5.0</span>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <small>Berdasarkan 3.600+ pembeli terverifikasi</small>
+              </div>
+              <div class="rating-bars">
+                <div class="rbar-row"><span>5 &#9733;</span>
+                  <div class="rbar-track">
+                    <div style="width:92%"></div>
+                  </div><span>92%</span>
+                </div>
+                <div class="rbar-row"><span>4 &#9733;</span>
+                  <div class="rbar-track">
+                    <div style="width:6%"></div>
+                  </div><span>6%</span>
+                </div>
+                <div class="rbar-row"><span>3 &#9733;</span>
+                  <div class="rbar-track">
+                    <div style="width:2%"></div>
+                  </div><span>2%</span>
+                </div>
+                <div class="rbar-row"><span>2 &#9733;</span>
+                  <div class="rbar-track">
+                    <div style="width:0%"></div>
+                  </div><span>0%</span>
+                </div>
+                <div class="rbar-row"><span>1 &#9733;</span>
+                  <div class="rbar-track">
+                    <div style="width:0%"></div>
+                  </div><span>0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="reviews-grid" id="reviewsGrid"></div>
+
+            <div class="review-submit-card">
+              <h3>Sudah Pernah Belanja di Rakit Dapur?</h3>
+              <p>Bagikan pengalamanmu agar pembeli lain makin yakin memilih peralatan masak yang tepat.</p>
+              <form id="reviewSubmitForm" class="review-form-grid">
+                <input type="text" id="revName" placeholder="Nama kamu" required />
+                <input type="text" id="revCity" placeholder="Kota (mis. Yogyakarta)" required />
+                <input type="text" id="revItem" placeholder="Produk yang dibeli" required />
+                <select id="revRating" aria-label="Rating bintang">
+                  <option value="5">5 Bintang — Sangat Puas</option>
+                  <option value="4">4 Bintang — Puas</option>
+                  <option value="3">3 Bintang — Cukup</option>
+                </select>
+                <textarea id="revQuote" rows="2" placeholder="Tulis ulasan singkatmu di sini..." required></textarea>
+                <button type="submit" class="btn btn-primary">Kirim Ulasan</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 6: FAQ -->
+      <div class="page-view" data-page="faq">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>FAQ &amp; Bantuan</span>
+              </nav>
+              <h1>Pertanyaan Umum &amp; Panduan</h1>
+              <p>Informasi kecocokan kompor, garansi pengiriman aman, perawatan produk kayu, hingga metode pembayaran.
+              </p>
+            </div>
+            <a href="#katalog" data-route="katalog" class="btn btn-outline">Kembali ke Katalog</a>
+          </div>
+        </section>
+
+        <section class="section faq-section" id="faq">
+          <div class="container faq-layout">
+            <div class="faq-intro">
+              <span class="eyebrow">Pusat Bantuan</span>
+              <h2>Ada yang Ingin Ditanyakan?</h2>
+              <p>
+                Temukan informasi seputar kecocokan kompor induksi, perawatan alat masak kayu, hingga pengiriman seluruh
+                Indonesia.
+              </p>
+              <div class="faq-guide-card">
+                <h4>Panduan Singkat Kompor Induksi</h4>
+                <ul>
+                  <li><strong>Langsung Kompatibel:</strong> Ketel Siul Stainless, Panci Sup Granite 18 cm &amp; Wajan
+                    Telur 4 Lubang.</li>
+                  <li><strong>Perlu Heat Diffuser:</strong> Deep Wok 30 cm &amp; Milk Pan 16 cm.</li>
+                </ul>
+              </div>
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                <a href="#katalog" class="btn btn-primary" id="askWhatsappBtn">Tanya Admin via WhatsApp</a>
+                <button type="button" class="btn btn-outline" id="faqOpenLiveChatBtn">Buka Live Chat</button>
+              </div>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 7: TENTANG KAMI (About Us + Visi & Misi) -->
+      <div class="page-view" data-page="tentang-kami">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>Tentang Kami</span>
+              </nav>
+              <h1>Tentang Rakit Dapur</h1>
+              <p>Mengenal kisah berdirinya Rakit Dapur, nilai kurasi produk kami, serta Visi &amp; Misi perusahaan.</p>
+            </div>
+            <a href="#kontak" data-route="kontak" class="btn btn-primary">Hubungi Kami &rarr;</a>
+          </div>
+        </section>
+
+        <section class="section about-section">
+          <div class="container">
+            <div class="about-grid">
+              <div class="about-copy">
+                <span class="eyebrow">About Us</span>
+                <h2 id="aboutTitle">Membantu Setiap Rumah Merakit Dapur yang Nyaman, Awet, dan Estetik</h2>
+                <p id="aboutLead" class="about-lead"></p>
+                <div id="aboutBodyContainer" class="about-paragraphs"></div>
+                <div class="about-stats">
+                  <div class="about-stat-box">
+                    <strong>15+ SKU Terkurasi</strong>
+                    <span>3 Kategori Inti Dapur</span>
+                  </div>
+                  <div class="about-stat-box">
+                    <strong>2 Gudang Utama</strong>
+                    <span>Jakarta &amp; Surabaya</span>
+                  </div>
+                  <div class="about-stat-box">
+                    <strong>Garansi 7 Hari</strong>
+                    <span>Tukar Baru Jika Penyok</span>
+                  </div>
+                </div>
+              </div>
+              <div class="about-visual">
+                <img src="0ae675553eb06c346e14f642e90800a1.jpg" alt="Kurasi Studio Peralatan Masak Rakit Dapur" />
+              </div>
+            </div>
+
+            <div class="vision-mission-grid">
+              <article class="vm-card vm-vision">
+                <span class="eyebrow">Visi Kami</span>
+                <h3>Visi Perusahaan</h3>
+                <p id="companyVision"></p>
+              </article>
+              <article class="vm-card vm-mission">
+                <span class="eyebrow">Misi Kami</span>
+                <h3>Misi Perusahaan</h3>
+                <ol id="companyMissionList" class="mission-list"></ol>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 8: KONTAK (Contact Us + Form + Media Sosial + Alur Pembayaran) -->
+      <div class="page-view" data-page="kontak">
+        <section class="page-banner">
+          <div class="container page-banner-inner">
+            <div>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="#beranda" data-route="beranda">Beranda</a>
+                <span>/</span>
+                <span>Hubungi Kami</span>
+              </nav>
+              <h1>Hubungi Tim Rakit Dapur</h1>
+              <p>Konsultasikan kebutuhan dapur, pemesanan grosir/hampers, atau bantuan pengiriman bersama tim kami.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="contactOpenChatBtn">Mulai Live Chat Sekarang</button>
+          </div>
+        </section>
+
+        <section class="section contact-section">
+          <div class="container">
+            <div class="contact-grid">
+              <div class="contact-info-card">
+                <span class="eyebrow">Contact Us</span>
+                <h2>Informasi Studio &amp; Gudang</h2>
+                <ul class="contact-detail-list" id="contactDetailList">
+                  <!-- Populated by JS -->
+                </ul>
+
+                <div class="contact-socials-box">
+                  <h4>Ikuti Media Sosial Kami</h4>
+                  <div class="social-pills" id="contactSocialLinks">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+
+                <div class="payment-flow-box">
+                  <h4>Alur Pemesanan &amp; Pembayaran</h4>
+                  <ol class="payment-steps-mini">
+                    <li><strong>Pilih Produk &amp; Cek Stok</strong> — Tambahkan produk satuan atau Paket Hemat ke
+                      keranjang.</li>
+                    <li><strong>Isi Alamat &amp; Pilih Kurir</strong> — Pilih JNE/J&amp;T Reguler, SiCepat Next-Day,
+                      atau Instant Kurir.</li>
+                    <li><strong>Pilih Metode Bayar</strong> — Selesaikan lewat QRIS Instan, Virtual Account
+                      (BCA/Mandiri), atau COD.</li>
+                    <li><strong>Konfirmasi &amp; Lacak</strong> — Cek nomor pesanan di <em>Pesanan Saya</em> atau kirim
+                      bukti via WhatsApp.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="contact-form-card">
+                <h3>Kirim Pesan ke Tim Kami</h3>
+                <p>Punya pertanyaan seputar stok dalam jumlah banyak, kerja sama hampers, atau garansi? Tulis di bawah
+                  ini.</p>
+                <form id="contactMessageForm" class="checkout-form">
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="ctName">Nama Lengkap *</label>
+                      <input id="ctName" type="text" placeholder="Nama kamu" required />
+                    </div>
+                    <div class="field">
+                      <label for="ctEmail">Email / No. WhatsApp *</label>
+                      <input id="ctEmail" type="text" placeholder="email@contoh.com / 0812..." required />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="ctTopic">Topik Pesan</label>
+                    <select id="ctTopic">
+                      <option value="Konsultasi Produk">Konsultasi Kecocokan Kompor &amp; Produk</option>
+                      <option value="Pesanan & Pengiriman">Status Pesanan &amp; Pengiriman</option>
+                      <option value="Hampers & Grosir">Pemesanan Hampers / Reseller</option>
+                      <option value="Garansi & Komplain">Klaim Garansi Tukar Baru</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="ctMessage">Pesan *</label>
+                    <textarea id="ctMessage" rows="4" placeholder="Ceritakan kebutuhanmu di sini..."
+                      required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+                </form>
+                <div id="contactSuccessNote" class="contact-success-note hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/rakitdapur-icon.jpg" alt="Logo RakitDapur" class="brand-logo-img" />
+            </span>
+            <span class="brand-text">
+              <strong>RakitDapur</strong>
+              <small>Estetika &amp; Fungsi Dapur Indonesia</small>
+            </span>
+          </div>
+          <p>
+            Menghadirkan peralatan masak fungsional dengan sentuhan hangat yang membuat setiap momen memasak di rumah
+            lebih menyenangkan.
+          </p>
+          <div class="footer-socials" id="footerSocialLinks" aria-label="Tautan media sosial Rakit Dapur">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="#beranda" data-route="beranda">Beranda</a></li>
+            <li><a href="#katalog" data-route="katalog">Semua Produk</a></li>
+            <li><a href="#paket-hemat" data-route="paket-hemat">Paket Rakit Hemat</a></li>
+            <li><a href="#kategori" data-route="kategori">Kategori Produk</a></li>
+            <li><a href="#tentang-kami" data-route="tentang-kami">Tentang Kami &amp; Visi Misi</a></li>
+            <li><a href="#ulasan" data-route="ulasan">Ulasan Pelanggan</a></li>
+            <li><a href="#faq" data-route="faq">FAQ &amp; Garansi</a></li>
+            <li><a href="#kontak" data-route="kontak">Hubungi Kami</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Kode Promo Aktif</h4>
+          <ul class="footer-links">
+            <li>
+              <button type="button" class="text-btn" data-copy-code="RAKITBARU">RAKITBARU &mdash; Diskon 10%</button>
+            </li>
+            <li>
+              <button type="button" class="text-btn" data-copy-code="HEMAT25">HEMAT25 &mdash; Potongan Rp25rb</button>
+            </li>
+            <li>
+              <button type="button" class="text-btn" data-copy-code="DAPURESTETIK">DAPURESTETIK &mdash; Diskon
+                12%</button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Dapatkan Info Restock &amp; Resep</h4>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="emailkamu@contoh.com" required />
+            <button type="submit" class="btn btn-primary">Gabung</button>
+          </form>
+          <p class="footer-small">Pengiriman dari Jakarta &amp; Surabaya &bull; Senin&ndash;Sabtu.</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Rakit Dapur. Seluruh hak cipta dilindungi.</p>
+        <p>Pembayaran: QRIS &bull; BCA &bull; Mandiri &bull; BNI &bull; COD</p>
+      </div>
+    </footer>
+
+    <!-- Backdrop Overlay -->
+    <div class="backdrop hidden" id="backdrop"></div>
+
+    <!-- Product Quick-View Modal -->
+    <div class="modal hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Tutup detail produk">&times;</button>
+      <div class="modal-body product-modal-grid" id="productModalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Slide-Over Cart Drawer -->
+    <aside class="cart-drawer hidden" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cartDrawerTitle">Keranjang Belanja</h2>
+          <p id="cartDrawerCount">0 item</p>
+        </div>
+        <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Tutup keranjang">&times;</button>
+      </div>
+
+      <div class="shipping-progress-box" id="shippingProgressBox">
+        <p id="shippingProgressText">Belanja Rp250.000 lagi untuk Gratis Ongkir!</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="shippingProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="drawer-items" id="cartItemsContainer">
+        <!-- Cart items injected by JS -->
+      </div>
+
+      <div class="drawer-footer" id="cartDrawerFooter">
+        <div class="promo-form-wrap">
+          <form id="promoForm" class="promo-form">
+            <input type="text" id="promoInput" placeholder="Kode promo (mis. RAKITBARU)" autocomplete="off" />
+            <button type="submit" class="btn btn-outline btn-sm">Pakai</button>
+          </form>
+          <div class="promo-applied hidden" id="promoAppliedBar">
+            <span id="promoAppliedText"></span>
+            <button type="button" id="removePromoBtn" class="text-btn">Hapus</button>
+          </div>
+        </div>
+
+        <div class="cart-totals">
+          <div class="price-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">Rp0</span>
+          </div>
+          <div class="price-row savings hidden" id="cartDiscountRow">
+            <span>Diskon Promo</span>
+            <span id="cartDiscountAmount">-Rp0</span>
+          </div>
+          <div class="price-row">
+            <span>Estimasi Ongkir</span>
+            <span id="cartShippingEstimate">Rp0</span>
+          </div>
+          <div class="price-row total">
+            <span>Total Estimasi</span>
+            <strong id="cartTotal">Rp0</strong>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">
+          Lanjut ke Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal modal-lg hidden" id="checkoutModal" role="dialog" aria-modal="true"
+      aria-labelledby="checkoutTitle">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Tutup checkout">&times;</button>
+      <div class="modal-body" id="checkoutModalBody">
+        <!-- Populated dynamically: checkout form or confirmation -->
+      </div>
+    </div>
+
+    <!-- Orders History Modal -->
+    <div class="modal hidden" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <button type="button" class="modal-close" id="closeOrdersModal"
+        aria-label="Tutup riwayat pesanan">&times;</button>
+      <div class="modal-body">
+        <div class="orders-modal-head">
+          <h2 id="ordersTitle">Pesanan Saya</h2>
+          <p>Pantau status pesanan mulai dari belum bayar, dikemas, dikirim, hingga beri penilaian.</p>
+        </div>
+        <div class="orders-tabs" id="ordersTabsBar" role="tablist" aria-label="Status pesanan"></div>
+        <div id="ordersListContainer" class="orders-list"></div>
+      </div>
+    </div>
+
+    <!-- Quick-Add Quantity Picker Modal -->
+    <div class="modal modal-sm hidden" id="quickAddModal" role="dialog" aria-modal="true"
+      aria-labelledby="quickAddTitle">
+      <button type="button" class="modal-close" id="closeQuickAddModal"
+        aria-label="Tutup pilihan jumlah">&times;</button>
+      <div class="modal-body" id="quickAddModalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Author / Owner Dashboard Modal -->
+    <div class="modal modal-lg hidden" id="authorModal" role="dialog" aria-modal="true"
+      aria-labelledby="authorModalTitle">
+      <button type="button" class="modal-close" id="closeAuthorModal" aria-label="Tutup Panel Author">&times;</button>
+      <div class="modal-body" id="authorModalBody">
+        <!-- Populated by JS for Author role -->
+      </div>
+    </div>
+
+    <!-- Live Chat Integration Widget -->
+    <button type="button" class="live-chat-fab" id="liveChatFab" aria-label="Buka Live Chat Rakit Dapur">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H5l-2 2V12a8.5 8.5 0 1 1 18 0Z" />
+        <circle cx="9" cy="12" r="1" fill="currentColor" />
+        <circle cx="12.5" cy="12" r="1" fill="currentColor" />
+        <circle cx="16" cy="12" r="1" fill="currentColor" />
+      </svg>
+      <span>Live Chat</span>
+      <span class="chat-status-dot" aria-hidden="true"></span>
+    </button>
+
+    <section class="live-chat-widget hidden" id="liveChatWidget" role="dialog" aria-label="Live Chat CS Rakit Dapur">
+      <div class="chat-head">
+        <div>
+          <strong>CS Rakit Dapur</strong>
+          <small><span class="chat-status-dot inline"></span> Online &bull; Balas cepat</small>
+        </div>
+        <button type="button" class="chat-close-btn" id="closeLiveChatBtn" aria-label="Tutup Live Chat">&times;</button>
+      </div>
+
+      <div class="chat-messages" id="liveChatMessages"></div>
+
+      <div class="chat-quick-replies" id="chatQuickReplies">
+        <button type="button" data-chat-q="Cek promo & gratis ongkir">Promo &amp; Ongkir</button>
+        <button type="button" data-chat-q="Mana yang cocok untuk kompor induksi?">Kompor Induksi</button>
+        <button type="button" data-chat-q="Bagaimana alur pembayaran?">Alur Bayar</button>
+        <button type="button" data-chat-q="Cek garansi tukar baru">Garansi</button>
+      </div>
+
+      <form class="chat-input-form" id="liveChatForm">
+        <input type="text" id="liveChatInput" placeholder="Tulis pesan untuk CS..." autocomplete="off" required />
+        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+      </form>
+      <div class="chat-wa-footer">
+        <a href="#" id="chatToWaBtn">Lanjut obrolan ke WhatsApp Resmi &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Toast Container -->
+  </div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
+
+</html>
